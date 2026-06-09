@@ -1,0 +1,7 @@
+<section class="admin-page" data-page="positions">
+  <div class="card hero"><div><span class="pill">Ballot</span><h1>Positions</h1><p class="muted">Manage leadership positions shown on the student ballot.</p></div><select id="positionElectionSelect"></select></div>
+  <div class="grid two">
+    <form id="positionForm" class="card form"><h2>Add Position</h2><div class="field"><label>Position title</label><input name="title" required placeholder="Head Prefect"></div><div class="field"><label>Description</label><textarea name="description"></textarea></div><div class="field"><label>Order</label><input name="order" type="number" value="1"></div><button class="btn primary">Add Position</button></form>
+    <div class="card"><h2>Current Positions</h2><div id="positionsList" class="stat-list"></div></div>
+  </div>
+</section>

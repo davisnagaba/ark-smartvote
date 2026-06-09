@@ -1,0 +1,78 @@
+.candidate-card-grid { display: grid !important; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 1.25rem; }
+.candidate-card-grid .entity-card { display: grid; justify-items: center; text-align: center; gap: .75rem; padding: 1.35rem; min-height: 260px; }
+.candidate-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--surface-2); color: #c4b5fd; font-weight: 800; border: 1px solid var(--line-strong); overflow: hidden; }
+.candidate-card-grid .row-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; justify-content: center; gap: .65rem; }
+.candidate-card-grid .row-actions .btn { width: 100%; justify-content: center; border-radius: var(--radius); }
+@media(max-width:768px){ .candidate-card-grid { grid-template-columns: 1fr !important; } }
+
+#candidatesList{
+  max-height:calc(100vh - 300px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:.35rem;
+  overscroll-behavior:contain;
+}
+#candidatesList::-webkit-scrollbar{width:8px}
+#candidatesList::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
+.admin-page[data-page="candidates"] .grid.two > .card:has(#candidatesList){
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.admin-page[data-page="candidates"] .grid.two > .card:has(#candidatesList) .table-toolbar,
+.admin-page[data-page="candidates"] .grid.two > .card:has(#candidatesList) #candidateListMeta{
+  flex:0 0 auto;
+}
+
+@media (min-width:901px){
+  .admin-page[data-page="candidates"]{
+    grid-template-rows:auto minmax(0,1fr)!important;
+  }
+  .admin-page[data-page="candidates"] > .grid.two{
+    height:100%!important;
+    min-height:0!important;
+    align-items:stretch!important;
+  }
+  .admin-page[data-page="candidates"] > .grid.two > .card,
+  .admin-page[data-page="candidates"] > .grid.two > form.card{
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+    padding-bottom:16px!important;
+  }
+  #candidateForm{
+    overflow:auto!important;
+  }
+  #candidatesList{
+    flex:1 1 auto!important;
+    max-height:none!important;
+    min-height:0!important;
+  }
+}
+
+.admin-page[data-page="candidates"] .hero > select,
+.admin-page[data-page="candidates"] #candidateElectionSelect{
+  width:220px!important;
+  max-width:220px!important;
+  min-width:180px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 34px 0 12px!important;
+  border-radius:8px!important;
+  font-size:.875rem!important;
+  flex:0 0 auto!important;
+}
+.admin-page[data-page="candidates"] .hero [data-refresh-page]{
+  width:36px!important;
+  height:36px!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:700px){
+  .admin-page[data-page="candidates"] .hero > select,
+  .admin-page[data-page="candidates"] #candidateElectionSelect{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}

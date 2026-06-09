@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ark SmartVote admin portal for secondary school elections" />
+  <title>Ark SmartVote Admin</title>
+  <link rel="icon" href="assets/prepared-icons/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/prepared-icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="assets/prepared-icons/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/prepared-icons/app-icon-180.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/elections.css" />
+  <link rel="stylesheet" href="css/positions.css" />
+  <link rel="stylesheet" href="css/candidates.css" />
+  <link rel="stylesheet" href="css/voters.css" />
+  <link rel="stylesheet" href="css/devices.css" />
+  <link rel="stylesheet" href="css/reports.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/help.css" />
+</head>
+<body data-app="admin">
+  <noscript>Ark SmartVote requires JavaScript.</noscript>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="launchScreen" class="launch-screen" aria-live="polite" aria-label="Loading Ark SmartVote">
+    <div class="launch-loader-card">
+      <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="launch-words" aria-hidden="true"><span>Simple</span><span>Fast</span><span>Secure</span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#/dashboard" aria-label="Ark SmartVote dashboard">
+      <span class="brand-mark">A</span>
+      <span><strong>Ark SmartVote</strong><small>Admin Portal</small></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn secondary" href="vote.html" target="_blank" rel="noopener" title="Open voter device"><i class="fa-solid fa-desktop"></i><span>Device</span></a>
+      <button id="notificationBell" class="btn icon-btn secondary hidden notification-btn" title="Voter notifications" aria-label="Voter notifications"><i class="fa-solid fa-bell"></i><span id="notificationBadge" class="notification-badge hidden">0</span></button>
+      <div id="topAdminPill" class="admin-pill hidden" tabindex="0" aria-label="Signed in admin account">
+        <span id="topAdminAvatar" class="avatar mini">?</span>
+        <span class="admin-pill-name"><strong id="topAdminName">Admin</strong></span>
+        <div class="admin-hover-card" role="status">
+          <span id="hoverAdminAvatar" class="avatar large">?</span>
+          <strong id="hoverAdminName">Admin</strong>
+          <small id="hoverAdminEmail">Signed in</small>
+        </div>
+      </div>
+      <button id="googleSignInBtn" class="btn primary" data-auth-action="signin" title="Sign in with Google"><i class="fa-brands fa-google"></i><span>Sign in</span></button>
+      <button id="signOutBtn" class="btn danger hidden" data-auth-action="signout" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i><span>Sign out</span></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="adminSidebar">
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a href="#/dashboard" data-route="dashboard" title="Dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a href="#/elections" data-route="elections" title="Elections"><i class="fa-solid fa-calendar-check"></i><span>Elections</span></a>
+        <a href="#/positions" data-route="positions" title="Positions"><i class="fa-solid fa-list-check"></i><span>Positions</span></a>
+        <a href="#/candidates" data-route="candidates" title="Candidates"><i class="fa-solid fa-user-tie"></i><span>Candidates</span></a>
+        <a href="#/voters" data-route="voters" title="Voters and tokens"><i class="fa-solid fa-id-card"></i><span>Voters</span></a>
+        <a href="#/devices" data-route="devices" title="Voter devices"><i class="fa-solid fa-tablet-screen-button"></i><span>Devices</span></a>
+        <div class="side-spacer"></div>
+        <a href="#/results" data-route="results" title="Results"><i class="fa-solid fa-square-poll-vertical"></i><span>Results</span></a>
+        <a href="#/reports" data-route="reports" title="Reports"><i class="fa-solid fa-file-export"></i><span>Reports</span></a>
+        <div class="side-secondary-links">
+          <a href="#/settings" data-route="settings" title="Settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+          <a href="#/help" data-route="help" title="Help guide (F1)"><i class="fa-solid fa-circle-question"></i><span>Help</span></a>
+        </div>
+      </nav>
+
+    </aside>
+
+    <main id="app" class="content" tabindex="-1">
+      <section class="card center-card">
+        <div class="loader"></div>
+        <h1>Loading Ark SmartVote…</h1>
+        <p class="muted">Initializing Firebase services and admin security checks.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="globalElectionControls" class="global-controls hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+.voter-top-grid { display: grid; grid-template-columns: minmax(0,2fr) minmax(280px,1fr); gap: 1.5rem; }
+.upload-panel { min-height: 220px; }
+.drop-visual { min-height: 155px; display: grid; place-items: center; text-align: center; border: 2px dashed var(--line-strong); border-radius: var(--radius); background: #0b0f15; cursor: pointer; }
+.drop-visual i { color: var(--primary); font-size: 2rem; }
+.template-checks { display: grid; gap: .7rem; margin: 1rem 0; }
+.template-checks span { display: flex; align-items: center; gap: .55rem; color: #dbe4ef; }
+.template-checks i { color: var(--success); }
+.voter-filter-row { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; min-width: 0; }
+.voter-filter-row input { min-width: 220px; max-width: 360px; }
+.voter-filter-row select { max-width: 160px; }
+@media(max-width:900px){ .voter-top-grid { grid-template-columns: 1fr; } .voter-filter-row { justify-content: stretch; } .voter-filter-row input, .voter-filter-row select { width: 100%; max-width: 100%; } }
+
+.voter-view-card{min-height:92px}.registered-voters-modal .table-wrap{max-height:62vh}
+
+.admin-page[data-page="voters"] .hero{
+  grid-template-columns:minmax(0,1fr) auto;
+}
+.admin-page[data-page="voters"] .hero > select,
+.admin-page[data-page="voters"] #voterElectionSelect{
+  width:220px!important;
+  max-width:220px!important;
+  min-width:180px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 34px 0 12px!important;
+  border-radius:8px!important;
+  font-size:.875rem!important;
+  background-color:var(--surface)!important;
+  border-color:var(--line-strong)!important;
+}
+.admin-page[data-page="voters"] .hero .icon-btn,
+.admin-page[data-page="voters"] .hero [data-refresh-page]{
+  flex:0 0 auto!important;
+  width:36px!important;
+  height:36px!important;
+}
+@media(max-width:700px){
+  .admin-page[data-page="voters"] .hero > select,
+  .admin-page[data-page="voters"] #voterElectionSelect{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}

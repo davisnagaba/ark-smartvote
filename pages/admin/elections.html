@@ -1,0 +1,7 @@
+<section class="admin-page" data-page="elections">
+  <div class="card hero"><div><span class="pill">Setup</span><h1>Elections</h1><p class="muted">Create, schedule, activate, pause, end, and archive elections.</p></div></div>
+  <div class="grid two">
+    <form id="electionForm" class="card form"><h2>Create Election</h2><div class="field"><label>Title</label><input name="title" required placeholder="Prefects Election 2026"></div><div class="field"><label>Description</label><textarea name="description" placeholder="Student leadership election"></textarea></div><div class="field"><label>Start date/time</label><input name="startDateTime" type="datetime-local"></div><div class="checkbox-row"><input name="showLiveResults" id="showLiveResults" type="checkbox"><label for="showLiveResults">Show live results while voting</label></div><button class="btn primary">Create Election</button></form>
+    <div class="card"><h2>Election History</h2><div id="electionsList" class="stat-list"></div></div>
+  </div>
+</section>

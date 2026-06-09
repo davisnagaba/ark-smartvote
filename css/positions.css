@@ -1,0 +1,57 @@
+.setup-position { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+
+@media (min-width:901px){
+  .admin-page[data-page="positions"]{
+    grid-template-rows:auto minmax(0,1fr)!important;
+  }
+  .admin-page[data-page="positions"] > .grid.two{
+    height:100%!important;
+    min-height:0!important;
+    align-items:stretch!important;
+  }
+  .admin-page[data-page="positions"] > .grid.two > .card,
+  .admin-page[data-page="positions"] > .grid.two > form.card{
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    display:flex!important;
+    flex-direction:column!important;
+    padding-bottom:16px!important;
+  }
+  #positionForm{
+    overflow:auto!important;
+  }
+  #positionsList{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    padding-right:.35rem;
+    overscroll-behavior:contain;
+  }
+}
+
+.admin-page[data-page="positions"] .hero > select,
+.admin-page[data-page="positions"] #positionElectionSelect{
+  width:220px!important;
+  max-width:220px!important;
+  min-width:180px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 34px 0 12px!important;
+  border-radius:8px!important;
+  font-size:.875rem!important;
+  flex:0 0 auto!important;
+}
+.admin-page[data-page="positions"] .hero [data-refresh-page]{
+  width:36px!important;
+  height:36px!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:700px){
+  .admin-page[data-page="positions"] .hero > select,
+  .admin-page[data-page="positions"] #positionElectionSelect{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}

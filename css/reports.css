@@ -1,0 +1,49 @@
+.result-block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin: 1rem 0; }
+.bar-row { display: grid; grid-template-columns: 180px 1fr 70px; align-items: center; gap: .75rem; margin: .55rem 0; }
+.report-cover, .report-position-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+.report-cover { display: flex; justify-content: space-between; gap: 1rem; align-items: stretch; }
+.report-turnout-card { min-width: 150px; display: grid; place-items: center; text-align: center; padding: .75rem; border-radius: var(--radius); background: var(--primary); color: #fff; }
+.report-turnout-card strong { font-size: 2rem; }
+.report-position-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.report-position-name { display: inline-flex; align-items: center; gap: .5rem; color: #c4b5fd; font-weight: 800; }
+.report-ranking-list { display: grid; gap: .55rem; }
+.report-rank-row { display: grid; grid-template-columns: 42px minmax(160px,1.1fr) minmax(120px,.8fr) 90px auto; gap: .7rem; align-items: center; padding: .7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.rank-badge { width: 32px; height: 32px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+.report-candidate-name { font-weight: 800; }
+.report-candidate-position { color: #c4b5fd; font-weight: 700; }
+.report-vote-number { font-size: 1.1rem; font-weight: 800; }
+.report-vote-number small { display: block; color: var(--muted); font-size: .7rem; }
+.winner-row { background: rgba(52,168,83,.12); border-color: rgba(52,168,83,.25); }
+.winner-chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .32rem .58rem; background: var(--success); color: #fff; font-weight: 800; font-size: .78rem; }
+@media(max-width:800px){ .report-cover, .report-position-head { flex-direction: column; } .report-rank-row { grid-template-columns: 38px 1fr; } .report-candidate-position, .report-vote-number, .winner-chip { grid-column: 2; } }
+
+.report-actions-card{min-height:92px}.report-actions-card .action-row{justify-content:flex-end}.report-actions-card .icon-btn{width:40px;height:40px}
+
+@media (min-width:901px){
+  .admin-page[data-page="results"]{
+    overflow:hidden!important;
+  }
+  .admin-page[data-page="results"] > .card:has(#resultsContainer){
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-height:calc(100vh - 310px);
+    overflow:hidden;
+  }
+  .admin-page[data-page="results"] > .card:has(#resultsContainer) > h2{
+    flex:0 0 auto;
+  }
+  #resultsContainer{
+    flex:0 1 auto;
+    max-height:calc(100vh - 370px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding-right:.35rem;
+    overscroll-behavior:contain;
+  }
+  #resultsContainer:empty{
+    min-height:0;
+  }
+  #resultsContainer::-webkit-scrollbar{width:8px}
+  #resultsContainer::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:999px}
+}

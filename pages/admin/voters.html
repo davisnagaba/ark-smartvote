@@ -1,0 +1,57 @@
+<section class="admin-page" data-page="voters">
+  <div class="card hero">
+    <div><span class="pill">Voter Management</span><h1>Voter Management</h1><p class="muted">Upload voter lists, manage registered voters, generate tokens, and export token sheets.</p></div>
+    <select id="voterElectionSelect"></select>
+  </div>
+
+  <div class="voter-top-grid">
+    <div class="card upload-panel">
+      <div class="section-head"><h2>Upload Voter List</h2><button class="btn secondary" data-open-voter-modal><i class="fa-solid fa-file-arrow-up"></i><span>Open uploader</span></button></div>
+      <div class="drop-visual" data-open-voter-modal>
+        <div><i class="fa-solid fa-cloud-arrow-up"></i><p><strong>Drag & drop your Excel file here</strong></p><p class="muted">or click to browse using the upload dialog</p><small>Supported formats: .xlsx, .xls, .csv</small></div>
+      </div>
+    </div>
+    <div class="card template-panel">
+      <h2>Template</h2>
+      <p class="muted">Download the Excel template to ensure voter data is formatted correctly.</p>
+      <div class="template-checks"><span><i class="fa-solid fa-circle-check"></i> Full name column</span><span><i class="fa-solid fa-circle-check"></i> Class column</span><span><i class="fa-solid fa-circle-check"></i> Stream column</span><span><i class="fa-solid fa-circle-check"></i> Gender column</span></div>
+      <button class="btn primary full" data-download-template><i class="fa-solid fa-download"></i><span>Download Template</span></button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="importPreviewCard">
+    <div class="section-head"><div><h2>Import Preview</h2><p class="muted" id="previewSummary">No file checked yet.</p></div></div>
+    <div id="previewMetrics" class="metrics"></div>
+    <div class="table-wrap"><table id="previewTable"></table></div>
+  </div>
+
+  <div class="card voter-view-card">
+    <div><h2>Registered Voters</h2><p class="muted small" id="voterCountHint">Manage registered voters and token status in a separate scrollable window.</p></div>
+    <button class="btn primary" id="openRegisteredVotersBtn"><i class="fa-solid fa-users"></i><span>View Registered Voters</span></button>
+  </div>
+
+  <div id="registeredVotersModal" class="modal-backdrop hidden">
+    <div class="modal xlarge-modal">
+      <div class="section-head">
+        <div><h2>Registered Voters</h2><p class="muted small">Search, filter, regenerate tokens, export token lists, and add voters.</p></div>
+        <button class="btn icon-btn secondary" data-close-voters-modal title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="table-toolbar">
+        <div class="action-row" aria-label="Voter actions">
+          <button class="btn icon-btn success" id="addSingleVoterBtn" title="Add voter or upload Excel" aria-label="Add voter or upload Excel"><i class="fa-solid fa-plus"></i></button>
+          <button class="btn icon-btn secondary" id="refreshVotersBtn" title="Refresh voter list" aria-label="Refresh voter list"><i class="fa-solid fa-rotate-right"></i></button>
+          <button class="btn icon-btn warning" id="regenerateAllTokensBtn" title="Regenerate all unused voter tokens" aria-label="Regenerate all unused voter tokens"><i class="fa-solid fa-key"></i></button>
+          <button class="btn icon-btn secondary" id="downloadTemplateBtn" title="Download Excel template" aria-label="Download Excel template"><i class="fa-solid fa-file-arrow-down"></i></button>
+          <button class="btn icon-btn primary" id="exportTokensBtn" title="Export token list" aria-label="Export token list"><i class="fa-solid fa-file-export"></i></button>
+        </div>
+        <div class="voter-filter-row">
+          <input id="voterSearch" placeholder="Search by name, token, class...">
+          <select id="classFilter" title="Filter by class"><option value="">All classes</option></select>
+          <select id="streamFilter" title="Filter by stream"><option value="">All streams</option></select>
+        </div>
+      </div>
+      <div class="table-wrap modal-table-wrap"><table id="votersTable"></table></div>
+      <div id="voterPagination" class="pagination-row"></div>
+    </div>
+  </div>
+</section>

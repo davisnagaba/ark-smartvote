@@ -1,0 +1,22 @@
+.help-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.help-card { position: relative; padding-left: 4.2rem; }
+.help-step { position: absolute; left: 1rem; top: 1rem; width: 36px; height: 36px; border-radius: var(--radius); display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+@media(max-width:900px){ .help-layout { grid-template-columns: 1fr; } }
+
+@media (min-width:901px){
+  body[data-app="admin"] .content:has(.admin-page[data-page="help"]){
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    padding-bottom:64px!important;
+  }
+  body[data-app="admin"] .admin-page[data-page="help"]{
+    height:auto!important;
+    max-height:none!important;
+    min-height:100%!important;
+    overflow:visible!important;
+    padding-bottom:1rem;
+  }
+  body[data-app="admin"] .admin-page[data-page="help"] .help-layout{
+    padding-bottom:1rem;
+  }
+}

@@ -1,0 +1,18 @@
+<section class="admin-page" data-page="dashboard">
+  <div class="card hero">
+    <div><span class="pill">Overview</span><h1>Election Dashboard</h1><p class="muted">Live turnout, voter progress, election readiness, and school data setup.</p></div>
+    <div class="action-row"><select id="activeElectionSelect"></select></div>
+  </div>
+  <div class="metrics" id="dashboardMetrics"></div>
+  <div class="dashboard-grid">
+    <div class="card"><div class="section-head"><h2 class="section-title">Turnout Progress</h2><span id="dashboardStatus" class="pill"></span></div><div class="progress"><span id="turnoutProgress"></span></div><p id="turnoutText" class="muted"></p><div id="turnoutPie" class="pie-wrap"></div></div>
+    <div class="card"><h2 class="section-title">Voters Progress Over Time</h2><p class="muted">Number of voters who have voted against minutes since election start.</p><div id="voterProgressLine" class="line-chart"></div></div>
+  </div>
+
+  <div class="grid two dashboard-setup-actions">
+    <div class="card compact-setup-card"><div><h2>Classes</h2><p class="muted">Create and edit class names used for voters and candidates.</p></div><button class="btn primary" id="openClassManager"><i class="fa-solid fa-layer-group"></i><span>Manage Classes</span></button></div>
+    <div class="card compact-setup-card"><div><h2>Streams</h2><p class="muted">Create and edit stream names used for voters and candidates.</p></div><button class="btn primary" id="openStreamManager"><i class="fa-solid fa-stream"></i><span>Manage Streams</span></button></div>
+  </div>
+
+  <div id="readinessList" class="stat-list hidden"></div>
+</section>

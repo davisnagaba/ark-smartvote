@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ark SmartVote secure voter device" />
+  <title>Ark SmartVote Voter Device</title>
+  <link rel="icon" href="assets/prepared-icons/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/prepared-icons/favicon-32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="assets/prepared-icons/favicon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/prepared-icons/app-icon-180.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/vote.css" />
+</head>
+<body data-app="voter" class="voter-device-body">
+  <noscript>Ark SmartVote requires JavaScript.</noscript>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="launchScreen" class="launch-screen" aria-live="polite" aria-label="Loading Ark SmartVote">
+    <div class="launch-loader-card">
+      <div class="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="launch-words" aria-hidden="true"><span>Simple</span><span>Fast</span><span>Secure</span></div>
+    </div>
+  </div>
+
+  <main class="voter-device-shell">
+    <header class="voter-device-header">
+      <div class="brand voter-device-brand"><span class="brand-mark">A</span><span><strong>Ark SmartVote</strong><small>Student Voting Device</small></span></div>
+      <div class="voter-header-actions">
+        <button id="voterHelpBtn" class="btn icon-btn secondary" type="button" title="How to use this voter device" aria-label="How to use this voter device"><i class="fa-solid fa-circle-question"></i></button>
+        <div id="deviceStatus" class="status-pill">Connecting…</div>
+      </div>
+    </header>
+
+    <section id="voterApp" class="voter-device-card">
+      <div class="loader"></div>
+      <h1>Loading secure voter device…</h1>
+      <p class="muted">Please wait while the ballot station connects.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/voter/login.js"></script>
+</body>
+</html>

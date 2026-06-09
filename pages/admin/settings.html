@@ -1,0 +1,51 @@
+<section class="admin-page" data-page="settings">
+  <div class="card hero">
+    <div><span class="pill">System</span><h1>Settings</h1><p class="muted">Manage account and appearance preferences.</p></div>
+  </div>
+
+  <div class="settings-grid">
+    <div class="card settings-card">
+      <div class="avatar settings-profile-avatar" id="settingsProfileAvatar">?</div>
+      <div>
+        <h2>Account</h2>
+        <p><strong id="settingsProfileName">Administrator</strong><br><span class="muted" id="settingsProfileEmail">admin@example.com</span></p>
+        <button class="btn danger" id="settingsSignOutBtn"><i class="fa-solid fa-right-from-bracket"></i><span>Sign out</span></button>
+      </div>
+    </div>
+
+    <div class="card settings-card wide">
+      <div class="settings-icon"><i class="fa-solid fa-palette"></i></div>
+      <div class="settings-content">
+        <h2>Appearance</h2>
+        <div class="setting-row full-row">
+          <div>
+            <strong id="themeModeLabel">Light mode</strong>
+            <p class="muted">Switch between light and dark interface modes on this device.</p>
+          </div>
+          <label class="switch" title="Toggle dark mode">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card settings-card">
+      <div class="settings-icon"><i class="fa-solid fa-sliders"></i></div>
+      <div>
+        <h2>More customization</h2>
+        <p class="muted">Class and stream lists are managed from the main dashboard. Candidate photos are stored using Cloudinary.</p>
+        <a class="btn secondary" href="#/dashboard"><i class="fa-solid fa-chart-line"></i><span>Open Dashboard</span></a>
+      </div>
+    </div>
+
+    <div class="card settings-card">
+      <div class="settings-icon"><i class="fa-solid fa-circle-question"></i></div>
+      <div>
+        <h2>Help</h2>
+        <p class="muted">Open the step-by-step user guide. You can also press F1 anywhere in the admin portal.</p>
+        <a class="btn primary" href="#/help"><i class="fa-solid fa-book-open"></i><span>Open Help Guide</span></a>
+      </div>
+    </div>
+  </div>
+</section>

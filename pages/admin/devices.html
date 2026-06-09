@@ -1,0 +1,68 @@
+<section class="admin-page" data-page="devices">
+  <div class="card hero">
+    <div><span class="pill">Device Registration</span><h1>Device Registration</h1><p class="muted">Manage and activate voter devices for polling stations.</p></div>
+  </div>
+
+  <div class="device-stats">
+    <div class="metric"><small>Approved Devices</small><strong id="approvedDeviceCount">0</strong></div>
+    <div class="metric"><small>Pending Activation</small><strong id="pendingDeviceCount">0</strong></div>
+    <div class="metric"><small>Recent Pass Codes</small><strong id="passcodeCount">0</strong></div>
+  </div>
+
+  <div class="device-action-grid">
+    <div class="card device-view-card">
+      <div>
+        <h2>Approved Devices</h2>
+        <p class="muted">Approved voter devices are kept in a separate scrollable window to keep this page compact.</p>
+      </div>
+      <button class="btn primary" id="openApprovedDevicesBtn"><i class="fa-solid fa-tablet-screen-button"></i><span>View Devices</span></button>
+    </div>
+    <div class="card device-view-card">
+      <div>
+        <h2>Admin Pairing</h2>
+        <p class="muted">Pair a new voter device by generating a one-time activation pass code.</p>
+      </div>
+      <button class="btn success" id="openPairDeviceBtn"><i class="fa-solid fa-link"></i><span>Pair New Device</span></button>
+    </div>
+  </div>
+
+  <div class="device-management-grid no-pairing-card">
+    <div class="card">
+      <h2>Pending Device Verification</h2>
+      <p class="muted">Approve devices that entered your Admin ID.</p>
+      <div id="deviceRequestsList" class="stat-list compact-scroll-list"></div>
+    </div>
+    <div class="card">
+      <h2>Recent Pass Codes</h2>
+      <div id="passcodesList" class="stat-list compact-scroll-list"></div>
+    </div>
+  </div>
+
+  <div id="pairDeviceModal" class="modal-backdrop hidden">
+    <div class="modal large-modal">
+      <div class="section-head">
+        <div><h2>Pair New Voter Device</h2><p class="muted">Generate an Admin ID and pass code for a voter device officer.</p></div>
+        <button class="btn icon-btn secondary" data-close-pair-modal title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="passcodeForm" class="form">
+        <div class="empty-state" id="adminIdBox"><span class="muted">Loading Admin ID...</span></div>
+        <div class="field"><label>Device name</label><input name="deviceName" placeholder="Voter Device 1"></div>
+        <div class="field"><label>Location</label><input name="location" placeholder="Main Hall"></div>
+        <div class="field"><label>Assigned election</label><select name="electionId" id="passcodeElectionSelect"></select></div>
+        <button class="btn primary"><i class="fa-solid fa-key"></i><span>Generate Pass Code</span></button>
+        <div id="latestPasscode" class="empty-state hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="approvedDevicesModal" class="modal-backdrop hidden">
+    <div class="modal large-modal">
+      <div class="section-head">
+        <div><h2>Approved Devices</h2><p class="muted">Search, copy links, enable/disable, or delete approved voter devices.</p></div>
+        <button class="btn icon-btn secondary" data-close-devices-modal title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="table-toolbar"><input id="deviceSearch" placeholder="Search devices..."></div>
+      <div id="devicesList" class="stat-list modal-scroll-list"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+{
+  "name": "Ark SmartVote",
+  "short_name": "SmartVote",
+  "description": "Secure smart voting system for school elections.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070a",
+  "theme_color": "#6366f1",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/prepared-icons/app-icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/prepared-icons/app-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/prepared-icons/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/prepared-icons/app-icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/prepared-icons/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Admin Portal",
+      "short_name": "Admin",
+      "description": "Open Ark SmartVote admin portal",
+      "url": "./index.html#/dashboard",
+      "icons": [{ "src": "assets/prepared-icons/app-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Voter Device",
+      "short_name": "Vote",
+      "description": "Open voter device portal",
+      "url": "./vote.html",
+      "icons": [{ "src": "assets/prepared-icons/app-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

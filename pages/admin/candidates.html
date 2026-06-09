@@ -1,0 +1,7 @@
+<section class="admin-page" data-page="candidates">
+  <div class="card hero"><div><span class="pill">Ballot</span><h1>Candidates</h1><p class="muted">Add candidates and upload optional candidate photos using Cloudinary free image storage.</p></div><select id="candidateElectionSelect"></select></div>
+  <div class="grid two">
+    <form id="candidateForm" class="card form"><h2>Add Candidate</h2><div class="field"><label>Full name</label><input name="fullName" required></div><div class="field"><label>Position</label><select name="positionId" required id="candidatePositionSelect"></select></div><div class="form-grid"><div class="field"><label>Class</label><select name="class" id="candidateClassSelect"><option value="">Select class</option></select></div><div class="field"><label>Stream</label><select name="stream" id="candidateStreamSelect"><option value="">Select stream</option></select></div></div><div class="field"><label>Candidate photo</label><input name="photo" type="file" accept="image/*"><small>Optional. Candidate is saved immediately; photo uploads in the background.</small></div><button class="btn primary"><i class="fa-solid fa-user-plus"></i><span>Add Candidate</span></button></form>
+    <div class="card"><div class="table-toolbar"><h2>Candidate List</h2><input id="candidateSearch" placeholder="Search candidates..."></div><div id="candidateListMeta" class="muted small"></div><div id="candidatesList" class="stat-list virtual-list candidate-card-grid"></div></div>
+  </div>
+</section>

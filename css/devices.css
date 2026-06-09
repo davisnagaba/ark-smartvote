@@ -1,0 +1,41 @@
+.device-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.device-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(300px,.85fr); gap: 1.25rem; align-items: start; }
+.device-side-stack { display: grid; gap: 1rem; }
+.device-title-line { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.connection-indicator { width: 11px; height: 11px; border-radius: 50%; background: #64748b; display: inline-block; }
+.connection-indicator.connected { background: var(--success); animation: pulseOnline 1.2s infinite; }
+.connection-text { color: var(--muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; }
+.connection-text.connected { color: #86efac; }
+@keyframes pulseOnline { 0%{box-shadow:0 0 0 0 rgba(52,168,83,.5)}70%{box-shadow:0 0 0 8px rgba(52,168,83,0)}100%{box-shadow:0 0 0 0 rgba(52,168,83,0)} }
+@media(max-width:900px){ .device-stats, .device-layout { grid-template-columns: 1fr; } }
+
+.device-management-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}.device-view-card{min-height:92px}@media(max-width:1100px){.device-management-grid{grid-template-columns:1fr}}
+
+.device-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.device-management-grid.no-pairing-card{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-page[data-page="devices"] #pairDeviceModal .modal{max-height:86vh;overflow:auto}.admin-page[data-page="devices"] #passcodeForm{max-height:70vh;overflow:auto;padding-right:.25rem}@media(max-width:900px){.device-action-grid,.device-management-grid.no-pairing-card{grid-template-columns:1fr}}
+
+@media (min-width:901px){
+  .device-management-grid.no-pairing-card{
+    align-items:stretch;
+    min-height:0;
+  }
+  .device-management-grid.no-pairing-card > .card{
+    height:100%;
+    min-height:260px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .device-management-grid.no-pairing-card > .card h2,
+  .device-management-grid.no-pairing-card > .card p{
+    flex:0 0 auto;
+  }
+  .device-management-grid.no-pairing-card .compact-scroll-list{
+    flex:1 1 auto;
+    min-height:0;
+    max-height:none;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding-right:.35rem;
+    overscroll-behavior:contain;
+  }
+}

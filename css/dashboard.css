@@ -1,0 +1,20 @@
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.line-chart { min-height: 170px; display: grid; align-items: center; }
+.line-chart svg { width: 100%; height: 150px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.pie-wrap { min-height: 150px; display: grid; place-items: center; }
+.pie { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--primary) 0deg,#111827 0deg); }
+.dashboard-details { padding: .75rem .875rem; }
+.dashboard-details summary { min-height: 28px; display: flex; align-items: center; gap: .55rem; color: #c4b5fd; font-weight: 700; cursor: pointer; list-style: none; }
+.dashboard-details summary::-webkit-details-marker { display: none; }
+.dashboard-details form { margin-top: .75rem; }
+.admin-page[data-page="dashboard"] { gap: 12px; }
+.admin-page[data-page="dashboard"] .metrics { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.admin-page[data-page="dashboard"] .metric { height: 92px; min-height: 92px; min-width: 0; padding: .875rem 1rem; }
+.admin-page[data-page="dashboard"] .metric small { font-size: .75rem; }
+.admin-page[data-page="dashboard"] .metric strong { font-size: 1.55rem; margin-top: .25rem; }
+.admin-page[data-page="dashboard"] .dashboard-grid .card { min-height: 260px; padding: 1rem; }
+.admin-page[data-page="dashboard"] .progress { height: 10px; }
+@media(max-width:1200px){ .admin-page[data-page="dashboard"] .metrics, .dashboard-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:768px){ .admin-page[data-page="dashboard"] .metrics, .dashboard-grid { grid-template-columns: 1fr; } }
+
+.dashboard-setup-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}.compact-setup-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem!important;min-height:82px}.compact-setup-card h2{margin:0 0 4px!important}.compact-setup-card p{margin:0!important}@media(max-width:900px){.dashboard-setup-actions{grid-template-columns:1fr}.compact-setup-card{align-items:flex-start;flex-direction:column}}

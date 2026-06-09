@@ -1,0 +1,21 @@
+<section class="admin-page" data-page="reports">
+  <div class="card hero"><div><span class="pill">Reports</span><h1>Reports & Exports</h1><p class="muted">Generate PDF reports and Excel exports for school records.</p></div><select id="reportElectionSelect"></select></div>
+  <div class="card report-actions-card">
+    <div><h2>Report Actions</h2><p class="muted">Export, print, or preview the selected election report.</p></div>
+    <div class="action-row">
+      <button class="btn icon-btn primary" id="generatePdfBtn" title="Generate PDF report" aria-label="Generate PDF report"><i class="fa-solid fa-file-pdf"></i></button>
+      <button class="btn icon-btn secondary" id="exportResultsExcelBtn" title="Export results Excel" aria-label="Export results Excel"><i class="fa-solid fa-file-excel"></i></button>
+      <button class="btn icon-btn secondary" id="printReportBtn" title="Print report" aria-label="Print report"><i class="fa-solid fa-print"></i></button>
+      <button class="btn primary" id="openReportPreviewBtn" title="View report preview"><i class="fa-solid fa-eye"></i><span>Preview</span></button>
+    </div>
+  </div>
+  <div id="reportPreviewModal" class="modal-backdrop hidden">
+    <div class="modal xlarge-modal">
+      <div class="section-head">
+        <div><h2>Report Preview</h2><p class="muted">Scrollable preview of ranked election results.</p></div>
+        <button class="btn icon-btn secondary" data-close-report-modal title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="reportPreview" class="modal-scroll-list"></div>
+    </div>
+  </div>
+</section>
